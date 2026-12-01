@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inês Lima da Silva · Portfolio</title>
+<meta name="description" content="Portfolio de Inês Lima da Silva: realização, produção e operação de câmara.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..600&family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confiante, de cinema, sem ruído; um recrutador decide em segundos
+   IDEA: uma sala de cinema com as luzes acesas; só o "ecrã" (filmes) fica escuro
+   PICTURE: os próprios fotogramas e fotografias da Inês, grandes
+   COLOUR and TYPE: cinza-papel #EFEDE6, tinta #171513, âmbar #E8A33D só na ação principal; Big Shoulders + Inter
+   LAYOUT: coluna de 1200px, filmes alternados, fotografia em séries de três */
+:root{color-scheme:dark;--title:#3A5A40;--brown:#47271A;--bg:#47271A;--ink:#F6EEE2;--soft:#EADBC7;--mute:#D6C2A8;--line:#6E4630;--screen:#16211A;--acc:#3D5A3C;--accHover:#4B6C48;--amber:#3D5A3C;--amberInk:#F2CC94;--pill:#57321F;--head:rgba(71,39,26,.94)}
+/* Luzes da sala: ao chegar aos filmes a página escurece */
+body.dark{--title:#A8754E;--bg:#16211A;--ink:#ECEEE6;--soft:#C5CDBE;--mute:#9CA894;--line:#2D3B30;--amberInk:#D2AE85;--pill:#1F2D24;--head:rgba(22,33,26,.9)}
+body,header.top,.roles li,.cnav button{transition:background-color .9s ease,color .9s ease,border-color .9s ease}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:var(--amberInk)}a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--amberInk);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.display{color:var(--title);transition:color .9s ease;font-family:Fraunces,Georgia,serif;font-weight:600;font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.015em;line-height:1.02;margin:0}
+.kicker{margin:0;font-size:14px;font-weight:600;color:var(--amberInk)}
+header.top{position:sticky;top:0;z-index:10;background:var(--head);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;min-height:64px}
+.brand{font-family:Fraunces,Georgia,serif;font-weight:600;font-variation-settings:"SOFT" 100;font-size:22px;color:var(--ink);text-decoration:none;padding:10px 0}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;padding:12px 10px;border-radius:4px}
+nav a:hover{background:var(--line);color:var(--ink)}
+nav a.cur{box-shadow:inset 0 -2px 0 var(--amberInk)}
+.intro .lead{font-size:clamp(18px,2vw,21px);color:var(--soft);max-width:620px;margin:22px 0 0}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:4px;font-weight:600;font-size:16px;text-decoration:none}
+.btn.primary{background:var(--acc);color:#F3F5EE}
+.btn.primary:hover{background:var(--accHover);color:#F3F5EE}
+.btn.ghost{border:1.5px solid var(--ink);color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.screen{position:relative;margin:0;margin-top:clamp(36px,5vw,56px);border-radius:6px;overflow:hidden;background:var(--screen);aspect-ratio:16/8}
+.screen img{width:100%;height:100%;object-fit:cover}
+.screen figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 24px 18px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#EFEDE6;font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+section{padding:clamp(72px,10vw,128px) 0 0}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;border-bottom:1.5px solid var(--ink);padding-bottom:14px;margin-bottom:clamp(32px,5vw,56px)}
+.sechead h2{font-size:clamp(40px,6vw,64px)}
+.sechead p{margin:0;color:var(--mute);font-size:15px}
+.film{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;margin-bottom:clamp(56px,8vw,96px)}
+.film.flip .media{order:2}
+.media{display:grid;gap:10px}
+.still{position:relative;display:block;border-radius:6px;overflow:hidden;background:var(--screen);aspect-ratio:16/9}
+.still img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.still iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vplay{padding:0;border:0;width:100%;cursor:pointer;font:inherit}
+.vlabel{position:absolute;left:14px;bottom:12px;font-size:13px;font-weight:600;color:#F3F5EE;background:rgba(10,15,11,.6);padding:4px 10px;border-radius:999px}
+.still video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.still:hover img{transform:scale(1.03)}
+.play{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:999px;background:rgba(238,236,232,.94);display:grid;place-items:center}
+.thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.thumbs img{border-radius:4px;aspect-ratio:16/9;object-fit:cover;width:100%}
+.film h3{font-size:clamp(36px,5vw,56px);margin:6px 0 14px}
+.film p{margin:0 0 12px;color:var(--soft)}
+.roles{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 20px;padding:0;list-style:none}
+.roles li{font-size:13px;font-weight:600;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--pill)}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px}
+.links a{font-weight:600;padding:10px 0;display:inline-block}
+.also{border-top:1px solid var(--line);padding-top:20px;color:var(--mute);font-size:15px}
+.subhead{font:600 20px/1.3 'DM Sans',sans-serif;margin:0 0 20px;padding-top:8px;border-top:1px solid var(--line);padding-top:28px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card .play{inset:auto 12px 12px auto;margin:0;width:52px;height:52px}
+.card h4{color:var(--title);transition:color .9s ease;font-family:Fraunces,Georgia,serif;font-weight:600;font-variation-settings:"SOFT" 100;font-size:28px;line-height:1.1;margin:6px 0 10px}
+.card .kicker{margin-top:14px}
+.card p{margin:0 0 8px;color:var(--soft);font-size:15px}
+.card .cred{color:var(--mute);font-size:14px}
+.duo.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.motion{margin:0}.motion video{width:100%;aspect-ratio:1872/994;object-fit:contain;background:var(--screen);border-radius:6px;display:block}
+.motion figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+@media (max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.cards{grid-template-columns:1fr}}
+.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.duo figure{margin:0}
+.duo img{border-radius:6px;aspect-ratio:4/3;object-fit:cover;width:100%;background:var(--screen)}
+.duo figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.carousel{position:relative}
+.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:6px}
+.track::-webkit-scrollbar{display:none}
+.track:focus-visible{outline:3px solid var(--amberInk);outline-offset:4px}
+.slide{flex:0 0 calc((100% - 24px)/3);scroll-snap-align:start;min-width:0}
+.film-car .slide{flex-basis:100%}
+.film-car .track{gap:6px}
+.cnav{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:12px}
+.cnav button{width:48px;height:48px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:18px;cursor:pointer}
+.cnav button:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+.cnav button:disabled{opacity:.3;cursor:default}
+.ccount{font-size:14px;color:var(--mute);min-width:6.5em;text-align:center;order:-1;margin-right:auto}
+.carousel.single .cnav{display:none}
+.series{margin-bottom:clamp(40px,6vw,64px)}
+.series h3{font-family:'DM Sans',sans-serif;font-size:20px;font-weight:600;margin:0 0 4px;text-transform:none}
+.series p{margin:0 0 16px;color:var(--mute);font-size:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ph{padding:0;border:0;background:#3A2014;border-radius:6px;overflow:hidden;cursor:zoom-in;aspect-ratio:4/5;display:block;width:100%}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.ph:hover img{transform:scale(1.04)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px)}
+.about .lead{font-size:19px;color:var(--soft);margin:0}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px}
+.tl span{color:var(--mute);font-variant-numeric:tabular-nums}
+.note{color:var(--mute);font-size:15px}
+dl{margin:0;display:grid;gap:22px}
+dt{font-size:13px;font-weight:600;color:var(--amberInk);margin-bottom:2px}
+dd{margin:0}
+footer{margin-top:clamp(72px,10vw,128px);background:#24140C;color:#F6EEE2}
+footer .wrap{padding-top:clamp(48px,7vw,80px);padding-bottom:40px}
+footer .mail{color:#D2AE85!important;font-family:Fraunces,Georgia,serif;font-weight:600;font-variation-settings:"SOFT" 100;font-size:clamp(34px,6vw,64px);color:var(--amber);text-decoration:none;overflow-wrap:anywhere;line-height:1}
+footer .mail:hover{color:#EFE9E0!important}
+footer .soc{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:28px}
+footer .soc a{color:#EFEDE6;padding:12px 10px 12px 0;font-weight:500}
+footer small{display:block;margin-top:40px;color:#B3AC9F;font-size:13px}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,1100px);max-height:92vh}
+dialog::backdrop{background:rgba(10,9,8,.92)}
+dialog img{max-width:min(92vw,1100px);max-height:80vh;object-fit:contain;border-radius:4px;margin:0 auto}
+.lbbar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#EFEDE6;margin-top:10px;font-size:14px}
+.lbbar button{min-width:48px;min-height:48px;border-radius:999px;border:1px solid #5E5A54;background:transparent;color:#EFEDE6;font:inherit;font-size:18px;cursor:pointer}
+.lbbar button:hover{background:#2A2724}
+/* Abertura: título e showreel separados */
+.intro{padding-top:clamp(40px,7vw,96px)}
+.intro h1{font-size:clamp(52px,9vw,116px);margin-top:clamp(10px,1.6vw,18px)}
+.showreel{padding-top:clamp(40px,6vw,72px)}
+.reelbox{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--bg);transition:background-color .9s ease}
+.reel,.reel .sl{position:absolute;inset:0}
+.reel .sl{opacity:0;z-index:0;transition:opacity .6s ease-in-out}
+.reel .sl.prev{opacity:1;z-index:1;transition:none}
+.reel video,.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel .ph-sl{background:var(--bg);transition:opacity .6s ease-in-out,background-color .9s ease}
+.reel .fg{object-fit:contain}
+.reel .sl.on{opacity:1;z-index:2}
+.slate{display:flex;gap:8px 20px;flex-wrap:wrap;align-items:baseline;margin-top:12px;font-size:14px;color:var(--mute)}
+.slate .lbl{font-weight:600;color:var(--ink)}
+.slate .tc{margin-left:auto}
+.tc{font-variant-numeric:tabular-nums;letter-spacing:.5px}
+/* Toque de película: grão subtil e formato cinemascope */
+body::after{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,1%)}100%{transform:translate(0,0)}}
+.film-car .still{aspect-ratio:16/9}
+.poster{position:relative;display:block;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:var(--bg);transition:background-color .9s ease}
+.poster .fg{position:relative;height:100%;width:auto;margin:0 auto}
+/* Animações ao descer */
+.anim .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.anim .rv.in{opacity:1;transform:none}
+.anim .intro .rv{transition-delay:calc(var(--d,0) * 120ms)}
+@media (prefers-reduced-motion:reduce){body::after{animation:none}.anim .rv{opacity:1;transform:none}}
+
+@media (max-width:820px){.film,.film.flip{grid-template-columns:1fr}.film.flip .media{order:0}.about{grid-template-columns:1fr}.duo{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.duo.two{grid-template-columns:1fr}.slide{flex-basis:78%}.film-car .slide{flex-basis:100%}.screen{aspect-ratio:4/3}.duo{grid-template-columns:1fr}nav a{padding:12px 8px;font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#topo">Inês Lima da Silva</a>
+    <nav aria-label="Principal">
+      <a href="#filmes">Filmes</a>
+      <a href="#fotografia">Fotografia</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+  <div class="wrap intro" id="abertura">
+    <p class="kicker rv">Realização · Produção · Operação de câmara</p>
+    <h1 class="display rv">Inês Lima da Silva</h1>
+    <p class="lead rv">Licenciada em Som e Imagem pela ESAD.CR. Escrevo, filmo e monto curtas-metragens, do argumento à pós-produção, e procuro integrar equipas de produção audiovisual.</p>
+    <div class="ctas rv">
+      <a class="btn primary" href="#filmes">Ver filmes</a>
+      <a class="btn ghost" href="#contacto">Contactar</a>
+    </div>
+  </div>
+
+  <section class="showreel" id="showreel" aria-label="Showreel">
+    <div class="wrap">
+      <div class="reelbox rv">
+        <div class="reel" aria-hidden="true">
+          <div class="sl on" data-dur="5000" data-cap="DesMascarado · 2026"><video src="video/sr-dm-caretos.mp4" muted playsinline preload="auto"></video></div>
+          <div class="sl ph-sl" data-dur="3000" data-cap="Fotografia · Espanha"><img class="fg" src="img/espanha-1.webp" alt="" loading="lazy"></div>
+          <div class="sl" data-dur="5000" data-cap="no.22 · 2026"><video src="video/sr-no22-planta.mp4" muted playsinline preload="none"></video></div>
+          <div class="sl ph-sl" data-dur="3000" data-cap="Fotografia · Padel"><img class="fg" src="img/padel-2.webp" alt="" loading="lazy"></div>
+          <div class="sl" data-dur="5000" data-cap="DesMascarado · 2026"><video src="video/sr-dm-careto-rapaz.mp4" muted playsinline preload="none"></video></div>
+          <div class="sl ph-sl" data-dur="3000" data-cap="Fotografia · Tosco"><img class="fg" src="img/tosco-1.webp" alt="" loading="lazy"></div>
+          <div class="sl" data-dur="5000" data-cap="DesMascarado · 2026"><video src="video/sr-dm-quarto.mp4" muted playsinline preload="none"></video></div>
+          <div class="sl ph-sl" data-dur="3000" data-cap="Fotografia · Run Club"><img class="fg" src="img/run-3.webp" alt="" loading="lazy"></div>
+          <div class="sl" data-dur="5000" data-cap="no.22 · 2026"><video src="video/sr-no22-livros.mp4" muted playsinline preload="none"></video></div>
+          <div class="sl ph-sl" data-dur="3000" data-cap="Fotografia · Galaicofolia"><img class="fg" src="img/galaicofolia-3.webp" alt="" loading="lazy"></div>
+          <div class="sl" data-dur="5000" data-cap="DesMascarado · 2026"><video src="video/sr-dm-cao.mp4" muted playsinline preload="none"></video></div>
+          <div class="sl ph-sl" data-dur="3000" data-cap="Fotografia · Bênção das Motas"><img class="fg" src="img/motas-2.webp" alt="" loading="lazy"></div>
+          <div class="sl" data-dur="5000" data-cap="DesMascarado · 2026"><video src="video/sr-dm-mae.mp4" muted playsinline preload="none"></video></div>
+          <div class="sl ph-sl" data-dur="3000" data-cap="Fotografia · Espanha"><img class="fg" src="img/espanha-4.webp" alt="" loading="lazy"></div>
+          <div class="sl ph-sl" data-dur="3000" data-cap="Fotografia · Padel"><img class="fg" src="img/padel-5.webp" alt="" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="slate" aria-hidden="true"><span class="lbl">Showreel</span><span id="reelcap">DesMascarado · 2026</span></div>
+    </div>
+  </section>
+
+  <section id="filmes" aria-labelledby="t-filmes">
+    <div class="wrap">
+      <div class="sechead rv"><h2 class="display" id="t-filmes">Filmes</h2><p>Curtas-metragens · ESAD.CR · 2025–2026</p></div>
+
+      <article class="film rv">
+        <div class="media">
+          <div class="carousel film-car" data-car>
+            <div class="track" tabindex="0" role="region" aria-label="Cartaz, trailer e fotogramas de DesMascarado">
+              <div class="slide"><div class="poster"><img class="fg" src="img/poster-desmascarado.webp" alt="Cartaz de DesMascarado: máscaras vermelhas de careto e o título a amarelo, um filme de Inês Silva."></div></div>
+              <div class="slide"><button type="button" class="still vplay" data-video="video/desmascarado-trailer.mp4" aria-label="Ver o trailer de DesMascarado"><img src="img/desmascarado-1.webp" alt="Fotograma de DesMascarado: três crianças no quarto, à luz de um candeeiro, a olhar para a câmara." loading="lazy" width="1600" height="900"><span class="play" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#171513"/></svg></span><span class="vlabel">Trailer · 1′20″</span></button></div>
+              <div class="slide"><div class="still"><img src="img/desmascarado-2.webp" alt="Fotograma de DesMascarado: um careto de fato colorido ao lado de um rapaz, com a aldeia e os montes ao fundo." loading="lazy" width="1600" height="900"></div></div>
+              <div class="slide"><div class="still"><img src="img/desmascarado-3.webp" alt="Fotograma de DesMascarado: caretos a dançar num prado verde, com um lago ao fundo." loading="lazy" width="1600" height="900"></div></div>
+              <div class="slide"><div class="still"><img src="img/desmascarado-4.webp" alt="Fotograma de DesMascarado: careto a correr numa rua de aldeia com um mural colorido, seguido por um rapaz." loading="lazy" width="1600" height="900"></div></div>
+              <div class="slide"><div class="still"><img src="img/desmascarado-5.webp" alt="Fotograma de DesMascarado: mãe e filho num quarto iluminado por pequenas luzes." loading="lazy" width="1600" height="900"></div></div>
+            </div>
+            <div class="cnav"><button type="button" class="cprev" aria-label="Imagem anterior">←</button><span class="ccount" aria-live="polite"></span><button type="button" class="cnext" aria-label="Imagem seguinte">→</button></div>
+          </div>
+        </div>
+        <div>
+          <p class="kicker">2026 · Aventura infantil · 9′</p>
+          <h3 class="display">DesMascarado</h3>
+          <p>Inspirado nos Caretos de Podence e contado pelos olhos de uma criança. Todos os anos, no Carnaval, três amigos de infância participam nas festas. O Gil tem medo de um mascarado que viu em casa, e a Maria e o Joca tentam ajudá-lo a perder esse medo. Os planos para apanhar o mascarado falham uns atrás dos outros, até um erro do Joca causar alvoroço na aldeia. A partir daí, o Gil vive várias aventuras, da terra à floresta, até finalmente se abrir sobre o que sente.</p>
+          <ul class="roles" aria-label="Funções"><li>Realização</li><li>Argumento</li><li>Produção</li><li>Câmara</li><li>Montagem</li></ul>
+        </div>
+      </article>
+
+      <article class="film flip rv">
+        <div class="media">
+          <div class="carousel film-car" data-car>
+            <div class="track" tabindex="0" role="region" aria-label="Cartaz, trailer e fotogramas de no.22">
+              <div class="slide"><div class="poster"><img class="fg" src="img/poster-no22.webp" alt="Cartaz de no.22: rapaz com as mãos na cabeça entre a vegetação, de noite, e o título a laranja."></div></div>
+              <div class="slide"><button type="button" class="still vplay" data-video="video/no22-trailer.mp4" aria-label="Ver o trailer de no.22"><img src="img/no22-1.webp" alt="Fotograma de no.22: rapaz encostado a uma parede de ripas cor de laranja, com o número 21 afixado." loading="lazy" width="1600" height="900"><span class="play" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#171513"/></svg></span><span class="vlabel">Trailer · 2′10″</span></button></div>
+              <div class="slide"><div class="still"><img src="img/no22-2.webp" alt="Fotograma de no.22: rapaz junto à janela de uma casa de madeira, a olhar lá para fora." loading="lazy" width="1600" height="900"></div></div>
+              <div class="slide"><div class="still"><img src="img/no22-3.webp" alt="Fotograma de no.22: rapaz a sorrir, sentado num sofá." loading="lazy" width="1600" height="900"></div></div>
+              <div class="slide"><div class="still"><img src="img/no22-4.webp" alt="Fotograma de no.22: casota de madeira no meio da vegetação, com um rapaz à porta." loading="lazy" width="1600" height="900"></div></div>
+              <div class="slide"><div class="still"><img src="img/no22-5.webp" alt="Fotograma de no.22: rapaz de costas, em contraluz junto a uma janela." loading="lazy" width="1600" height="900"></div></div>
+            </div>
+            <div class="cnav"><button type="button" class="cprev" aria-label="Imagem anterior">←</button><span class="ccount" aria-live="polite"></span><button type="button" class="cnext" aria-label="Imagem seguinte">→</button></div>
+          </div>
+        </div>
+        <div>
+          <p class="kicker">2026 · Thriller / ficção científica · 10′</p>
+          <h3 class="display">no.22</h3>
+          <p>Depois de um vírus atingir os adultos, as crianças tornam-se a única salvação graças às defesas que criam, e acabam confinadas e sujeitas a experiências. Quando um rapaz encontra uma pequena esperança de fuga, tenta alcançá-la, para mais tarde descobrir que tudo tinha sido planeado.</p>
+          <ul class="roles" aria-label="Funções"><li>Realização</li><li>Argumento</li><li>Produção</li><li>Câmara</li><li>Montagem</li></ul>
+        </div>
+      </article>
+
+      <h3 class="subhead">Mais curtas</h3>
+      <div class="cards">
+        <article class="card rv">
+          <a class="still" href="https://www.youtube.com/watch?v=RJHNuFlpXfk" data-embed="https://www.youtube-nocookie.com/embed/RJHNuFlpXfk?autoplay=1&amp;rel=0" aria-label="Ver Entre Linhas no YouTube">
+            <img src="img/poster-entre.webp" alt="Capa de Entre Linhas: o título em letras brancas sobre fundo preto." loading="lazy" width="800" height="500">
+            <span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#171513"/></svg></span>
+          </a>
+          <p class="kicker">2025 · Ficção / romance · 12′</p>
+          <h4>Entre Linhas</h4>
+          <p>Um casal de escritores que escolheram caminhos diferentes: ele, bloqueado, procura uma musa e não vê o amor à sua frente. Foi a primeira curta em que trabalhei com elipses temporais.</p>
+          <p class="cred"><strong>Operação de som, produção e montagem.</strong> Co-realização com Francisca Rodrigues e Rita Almeida.</p>
+        </article>
+        <article class="card rv">
+          <a class="still" href="https://www.youtube.com/watch?v=OF9Qlum3VzM" data-embed="https://www.youtube-nocookie.com/embed/OF9Qlum3VzM?autoplay=1&amp;rel=0" aria-label="Ver Azul Turquesa no YouTube">
+            <img src="img/poster-azul.webp" alt="Capa de Azul Turquesa: o título em letras turquesa sobre fundo preto." loading="lazy" width="800" height="500">
+            <span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#171513"/></svg></span>
+          </a>
+          <p class="kicker">2025 · Curta-metragem · 11′</p>
+          <h4>Azul Turquesa</h4>
+          <p>Um pai e a filha de 17 anos ficam presos na casa de férias no meio da floresta. Os segredos que vêm à tona vão aproximá-los ou afastá-los?</p>
+          <p class="cred">Co-realização com Francisca Rodrigues</p>
+        </article>
+        <article class="card rv">
+          <a class="still" href="https://www.youtube.com/watch?v=CbQxCs7IL1A" data-embed="https://www.youtube-nocookie.com/embed/CbQxCs7IL1A?autoplay=1&amp;rel=0" aria-label="Ver Eu e o Meu Medo no YouTube">
+            <img src="img/poster-medo.webp" alt="Capa de Eu e o Meu Medo: uma rapariga desfocada sob luzes verdes, com o crédito de montagem." loading="lazy" width="800" height="500">
+            <span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#171513"/></svg></span>
+          </a>
+          <p class="kicker">2025 · Documentário / found footage · 4′</p>
+          <h4>Eu e o Meu Medo</h4>
+          <p>Um documentário sobre a mudança de casa para entrar na universidade, numa cidade nova e entre pessoas desconhecidas, e uma pergunta: como é que as mudanças nos afetam, de verdade?</p>
+          <p class="cred">Câmara, argumento e montagem</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="rodagem" aria-labelledby="t-rodagem">
+    <div class="wrap">
+      <div class="sechead rv"><h2 class="display" id="t-rodagem">Na rodagem</h2><p>Bastidores de no.22</p></div>
+      <div class="duo two rv">
+        <figure>
+          <img src="img/rodagem-1.webp" alt="Bastidores: equipa a filmar entre pinheiros, com uma pessoa a segurar a vara do microfone." loading="lazy">
+          <figcaption>Rodagem de no.22, exteriores</figcaption>
+        </figure>
+        <figure>
+          <img src="img/rodagem-2.webp" alt="Bastidores: duas pessoas com microfone de vara e câmara numa divisão de madeira estreita." loading="lazy">
+          <figcaption>Rodagem de no.22, interiores</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  
+<section id="motion" aria-labelledby="t-motion">
+    <div class="wrap">
+      <div class="sechead rv"><h2 class="display" id="t-motion">Motion design</h2><p>Animação</p></div>
+      <figure class="motion rv">
+        <video src="img/cavalo.mp4" autoplay muted loop playsinline aria-label="Animação de um cavalo a galope, em verde-água sobre fundo escuro."></video>
+        <figcaption>“Cavalo”, animação em loop</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="fotografia" aria-labelledby="t-foto">
+    <div class="wrap">
+      <div class="sechead rv"><h2 class="display" id="t-foto">Fotografia</h2><p>Trabalho freelance: reportagem, desporto, eventos e produto</p></div>
+      <div id="series"></div>
+    </div>
+  </section>
+
+  <section id="sobre" aria-labelledby="t-sobre">
+    <div class="wrap">
+      <div class="sechead rv"><h2 class="display" id="t-sobre">Sobre</h2><p>Esposende, Braga · disponível para deslocações</p></div>
+      <div class="about rv">
+        <p class="lead">Licenciada em Som e Imagem pela ESAD Caldas da Rainha, com especialização em realização, produção e operação de câmara, e experiência em fotografia de eventos. Procuro uma primeira oportunidade em cinema, publicidade ou conteúdos digitais. Tenho carta de condução e disponibilidade para me deslocar.</p>
+        <dl>
+          <div><dt>Experiência</dt><dd>Voluntária no Curtas Vila do Conde / Espinho Film Festival: operação diária, acompanhamento de convidados e equipas técnicas, coordenação de voluntários.</dd></div>
+          <div><dt>Formação</dt><dd><ul class="tl">
+            <li><span>Em curso</span>Formação em Gestão de Redes Sociais</li>
+            <li><span>2023–2026</span>Licenciatura em Som e Imagem, ESAD Caldas da Rainha</li>
+            <li><span>2020–2023</span>Artes Visuais, Escola Secundária Eça de Queirós</li>
+            <li><span>Workshop</span>Câmara de cinema Blackmagic</li>
+          </ul></dd></div>
+          <div><dt>Ferramentas</dt><dd>Adobe Premiere Pro · Photoshop · Illustrator · Bridge<br><span class="note">After Effects, com menos experiência</span></dd></div>
+          <div><dt>Línguas</dt><dd>Português (nativo) · Inglês (B2)</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contacto">
+  <div class="wrap">
+    <p class="kicker" style="color:#B3AC9F">Vamos trabalhar juntos?</p>
+    <a class="mail" href="mailto:ineslima.sfilm@gmail.com">ineslima.sfilm@gmail.com</a>
+    <div class="soc">
+      <a href="https://www.linkedin.com/in/ineslimasfilm">LinkedIn ↗</a>
+      <a href="https://www.instagram.com/ineslima.sfilm/">Instagram ↗</a>
+      <a href="https://www.youtube.com/@JoeliniProduction">YouTube ↗</a>
+      <a href="https://filmfreeway.com/InesSilva05">FilmFreeway ↗</a>
+    </div>
+    <small>© 2026 Inês Lima da Silva</small>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Fotografia ampliada">
+  <img id="lbimg" alt="">
+  <div class="lbbar">
+    <button type="button" id="lbprev" aria-label="Fotografia anterior">←</button>
+    <span id="lbcap"></span>
+    <button type="button" id="lbnext" aria-label="Fotografia seguinte">→</button>
+    <button type="button" id="lbclose" aria-label="Fechar">✕</button>
+  </div>
+</dialog>
+
+<script>
+{
+  const SERIES = [
+    { id: 'espanha', t: 'Espanha', d: 'Reportagem de viagem: arquitetura, mercados e falcoaria.', alts: ['Silhueta de uma pessoa sob um arco de pedra, contra o céu azul.', 'Ave de rapina pousada diante de um pano vermelho.', 'Ramos de flores e fitas coloridas pendurados numa banca.', 'Flores vermelhas a crescer entre pedras, em contraluz.', 'Cortinas de conchas penduradas numa loja.', 'Muralha de pedra com guarita contra o céu azul.'] },
+    { id: 'galaicofolia', t: 'Galaicofolia', d: 'Feira medieval: artesanato, cor e animais.', alts: ['Escudos pintados com motivos heráldicos numa banca.', 'Placas de artesanato expostas sobre um pano escuro.', 'Cabra branca num curral de madeira com palha.', 'Banca de artesanato com louça e cestos, iluminada ao fim do dia.', 'Vendedora numa banca banhada por luz vermelha.', 'Coruja pousada num tronco, de noite, junto a correntes.'] },
+    { id: 'padel', t: 'Padel', d: 'Fotografia desportiva em torneio indoor.', alts: ['Jogador entre as redes de um campo de padel azul.', 'Jogadora a bater a bola em campo azul.', 'Dois jogadores de padel em conversa entre pontos.', 'Costas de um jogador com camisola laranja de patrocinadores.', 'Jogador a celebrar de braços abertos no campo.', 'Jogador a sorrir com a raquete, junto ao parceiro.'] },
+    { id: 'run', t: 'Run Club', d: 'Corrida e comunidade em Apúlia.', alts: ['Corredores numa praça junto à praia.', 'Corredoras com t-shirts pretas antes da partida.', 'Grupo de corredoras a sorrir para a câmara.', 'Participantes a sorrir no meio da multidão.', 'Organizadores a falar ao público na praça.', 'Multidão junto a uma banca de bebidas, ao fim da tarde.'] },
+    { id: 'motas', t: 'Bênção das Motas', d: 'Encontro motard em Apúlia.', alts: ['Detalhe de uma mota branca com autocolantes.', 'Fila de motas estacionadas numa rua.', 'Motards de costas, com uma bandeira ao fundo.', 'Motas estacionadas e motards numa avenida.', 'Detalhe de uma mala de mota com autocolantes.', 'Motard de costas com casaco do encontro de Apúlia.'] },
+    { id: 'tosco', t: 'Tosco', d: 'Fotografia de produto para café e pastelaria em Apúlia.', alts: ['Croissant recheado num prato.', 'Fatia de bolo com cobertura e açúcar em pó.', 'Sanduíche de presunto em pão rústico.'] }
+  ];
+  const all = [];
+  const box = document.getElementById('series');
+  box.innerHTML = SERIES.map(s => {
+    const cells = s.alts.map((a, i) => {
+      const k = all.push({ src: `img/${s.id}-${i + 1}.webp`, alt: a, cap: `${s.t} · ${i + 1}/${s.alts.length}` }) - 1;
+      return `<div class="slide"><button type="button" class="ph" data-k="${k}" aria-label="Ampliar: ${a}"><img src="img/${s.id}-${i + 1}.webp" alt="${a}" loading="lazy"></button></div>`;
+    }).join('');
+    return `<div class="series rv"><h3>${s.t}</h3><p>${s.d}</p><div class="carousel" data-car><div class="track" tabindex="0" role="region" aria-label="Fotografias: ${s.t}">${cells}</div><div class="cnav"><button type="button" class="cprev" aria-label="Fotografias anteriores">←</button><span class="ccount" aria-live="polite"></span><button type="button" class="cnext" aria-label="Fotografias seguintes">→</button></div></div></div>`;
+  }).join('');
+
+  // Carrosséis em loop contínuo: depois da última imagem vem a primeira, sempre no mesmo sentido
+  document.querySelectorAll('[data-car]').forEach(c => {
+    const t = c.querySelector('.track'), prev = c.querySelector('.cprev'), next = c.querySelector('.cnext'), cnt = c.querySelector('.ccount');
+    const orig = [...t.children], n = orig.length;
+    const mk = el => { const k = el.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.querySelectorAll('button,a').forEach(x => x.tabIndex = -1); return k; };
+    orig.map(mk).forEach(k => t.appendChild(k));
+    orig.slice().reverse().map(mk).forEach(k => t.insertBefore(k, t.firstChild));
+    const step = () => { const a = orig[0], b = orig[1]; return b ? b.offsetLeft - a.offsetLeft : t.clientWidth; };
+    const perView = () => Math.max(1, Math.round(t.clientWidth / step()));
+    const setW = () => step() * n;
+    const jump = x => { const sn = t.style.scrollSnapType; t.style.scrollSnapType = 'none'; t.scrollLeft = x; t.offsetWidth; t.style.scrollSnapType = sn; };
+    const wrap = () => { const w = setW(); if (t.scrollLeft >= 2 * w - 2) jump(t.scrollLeft - w); else if (t.scrollLeft < w - step() / 2) jump(t.scrollLeft + w); };
+    const update = () => {
+      const i = ((Math.round(t.scrollLeft / step()) - n) % n + n) % n, pv = perView();
+      const last = ((i + pv - 1) % n) + 1;
+      cnt.textContent = pv > 1 ? `${i + 1}–${last} de ${n}` : `${i + 1} de ${n}`;
+      c.classList.toggle('single', n <= pv);
+    };
+    const beh = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    const go = d => { wrap(); t.scrollBy({ left: d * step() * perView(), behavior: beh() }); };
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    t.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+    let raf = 0, idle = 0;
+    t.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); clearTimeout(idle); idle = setTimeout(() => { wrap(); update(); }, 160); });
+    const ro = new ResizeObserver(() => { jump(setW() + (((Math.round(t.scrollLeft / step()) - n) % n + n) % n) * step()); update(); }); ro.observe(t);
+    jump(setW()); update();
+  });
+
+  const lb = document.getElementById('lb'), im = document.getElementById('lbimg'), cap = document.getElementById('lbcap');
+  let cur = 0;
+  const show = k => { cur = (k + all.length) % all.length; im.src = all[cur].src; im.alt = all[cur].alt; cap.textContent = all[cur].cap; };
+  box.addEventListener('click', e => { const b = e.target.closest('.ph'); if (!b) return; show(+b.dataset.k); try { lb.showModal(); } catch (_) { lb.setAttribute('open', ''); } });
+  document.getElementById('lbprev').addEventListener('click', () => show(cur - 1));
+  document.getElementById('lbnext').addEventListener('click', () => show(cur + 1));
+  document.getElementById('lbclose').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+  // Vídeos: tocam dentro da página quando o site está alojado normalmente; numa página incorporada (sandbox) abrem no site de origem
+  const inFrame = (() => { try { return window.self !== window.top; } catch (_) { return true; } })();
+  if (!inFrame) {
+    document.querySelectorAll('a.still[data-embed]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const box = document.createElement('div');
+        box.className = 'still';
+        const f = document.createElement('iframe');
+        f.src = a.dataset.embed;
+        f.title = a.getAttribute('aria-label') || 'Vídeo';
+        f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+        f.allowFullscreen = true;
+        box.appendChild(f);
+        a.replaceWith(box);
+      });
+    });
+  }
+  // Showreel: clipes de 5 s e fotografias de 3 s, com dissolução simples
+  const slides = [...document.querySelectorAll('.reel .sl')], capEl = document.getElementById('reelcap');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ri = 0;
+  const vid = sl => sl.querySelector('video');
+  const prep = sl => { const v = vid(sl); if (v && v.preload !== 'auto') { v.preload = 'auto'; v.load(); } };
+  const showSl = k => {
+    const prev = slides[ri]; ri = k; const sl = slides[ri];
+    const v = vid(sl); if (v) { try { v.currentTime = 0; } catch (_) {} v.play().catch(() => {}); }
+    if (prev !== sl) { prev.classList.remove('on'); prev.classList.add('prev'); setTimeout(() => { prev.classList.remove('prev'); const pv = vid(prev); if (pv) pv.pause(); }, 650); }
+    sl.classList.add('on');
+    capEl.textContent = sl.dataset.cap;
+    prep(slides[(ri + 1) % slides.length]);
+    if (!still) setTimeout(() => showSl((ri + 1) % slides.length), +sl.dataset.dur);
+  };
+  if (slides.length) showSl(0);
+
+  // Animações ao descer
+  document.documentElement.classList.add('anim');
+  document.querySelectorAll('.intro .rv').forEach((el, i) => el.style.setProperty('--d', i));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // Luzes da sala: escuro enquanto se está nos filmes, bastidores e motion design
+  const darkIds = ['filmes', 'rodagem', 'motion'];
+  const navLinks = [...document.querySelectorAll('nav a')];
+  const watch = ['filmes', 'rodagem', 'motion', 'fotografia', 'sobre', 'contacto'].map(id => document.getElementById(id)).filter(Boolean);
+  const onScroll = () => {
+    const y = innerHeight * 0.45; let cur = null;
+    for (const el of watch) { const r = el.getBoundingClientRect(); if (r.top <= y && r.bottom > y) cur = el.id; }
+    document.body.classList.toggle('dark', darkIds.includes(cur));
+    const navId = cur === 'rodagem' || cur === 'motion' ? 'filmes' : cur;
+    navLinks.forEach(a => a.classList.toggle('cur', a.getAttribute('href') === '#' + navId));
+  };
+  let sr = 0; addEventListener('scroll', () => { cancelAnimationFrame(sr); sr = requestAnimationFrame(onScroll); }, { passive: true });
+  onScroll();
+  // Trailers alojados no próprio site
+  document.querySelectorAll('.vplay[data-video]').forEach(b => b.addEventListener('click', () => {
+    const box = document.createElement('div'); box.className = 'still';
+    const v = document.createElement('video');
+    v.src = b.dataset.video; v.controls = true; v.autoplay = true; v.playsInline = true;
+    v.setAttribute('aria-label', b.getAttribute('aria-label'));
+    box.appendChild(v); b.replaceWith(box);
+  }));
+}
+</script>
+</body>
+</html>
