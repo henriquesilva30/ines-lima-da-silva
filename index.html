@@ -409,13 +409,26 @@ body::after{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none;
       c.classList.toggle('single', n <= pv);
     };
     const beh = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-    const go = d => { wrap(); t.scrollBy({ left: d * step() * perView(), behavior: beh() }); };
+    // Animação própria (sem scrollBy smooth): o Safari do iPhone saltava imagens com scroll-snap
+    let busy = false, lastW = 0;
+    const animTo = x => {
+      busy = true; t.style.scrollSnapType = 'none';
+      const x0 = t.scrollLeft, dx = x - x0, T = beh() === 'auto' ? 0 : 380, s0 = performance.now();
+      const f = now => {
+        const p = T ? Math.min(1, (now - s0) / T) : 1;
+        t.scrollLeft = x0 + dx * (1 - Math.pow(1 - p, 3));
+        if (p < 1) requestAnimationFrame(f);
+        else { t.scrollLeft = x; t.style.scrollSnapType = ''; busy = false; wrap(); update(); }
+      };
+      requestAnimationFrame(f);
+    };
+    const go = d => { if (busy) return; wrap(); animTo((Math.round(t.scrollLeft / step()) + d * perView()) * step()); };
     prev.addEventListener('click', () => go(-1));
     next.addEventListener('click', () => go(1));
     t.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
     let raf = 0, idle = 0;
-    t.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); clearTimeout(idle); idle = setTimeout(() => { wrap(); update(); }, 160); });
-    const ro = new ResizeObserver(() => { jump(setW() + (((Math.round(t.scrollLeft / step()) - n) % n + n) % n) * step()); update(); }); ro.observe(t);
+    t.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); if (busy) return; clearTimeout(idle); idle = setTimeout(() => { if (!busy) { wrap(); update(); } }, 160); });
+    const ro = new ResizeObserver(() => { if (busy || t.clientWidth === lastW) return; lastW = t.clientWidth; jump(setW() + (((Math.round(t.scrollLeft / step()) - n) % n + n) % n) * step()); update(); }); ro.observe(t);
     jump(setW()); update();
   });
 
